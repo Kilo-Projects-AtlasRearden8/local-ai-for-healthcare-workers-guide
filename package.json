@@ -1,0 +1,10 @@
+{
+  "name": "local-ai-for-healthcare-workers-guide",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Beginner manual for healthcare workers running AI offline: installing Ollama, picking private models, and prepping patient-education materials locally. Produced by Asdale Dynamics, LLC.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

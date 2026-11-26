@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1. Installing Ollama - Local AI for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>1. Installing Ollama</h1>
+<p>A step-by-step guide to running AI models entirely on your own computer.</p>
+<nav class="nav-links">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="02-picking-models.html">Next: Picking Private Models &rarr;</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<p>Ollama is free software that runs large language models (LLMs) entirely on your own computer. No account, no API key, and no internet connection is required after installation. For healthcare workers, that means patient-education drafts never leave your machine.</p>
+
+<div class="disclaimer">
+<strong>Education only.</strong> Ollama is a tool for drafting and explaining general health information. It is not a medical device and does not replace clinical judgment.
+</div>
+
+<h2>What Ollama does (and does not do)</h2>
+<p>Ollama downloads an AI model file to your computer and runs it locally. When you ask the model a question, your computer does the thinking. Nothing is sent to Ollama's servers or to any cloud provider.</p>
+
+<h2>Check that your computer can run Ollama</h2>
+<table>
+<tr><th>Operating system</th><th>Minimum requirement</th></tr>
+<tr><td>Windows</td><td>Windows 10 or 11, 8 GB RAM, 10 GB free disk space</td></tr>
+<tr><td>macOS</td><td>macOS 12 Monterey or newer, 8 GB RAM, 10 GB free disk space</td></tr>
+<tr><td>Linux</td><td>Ubuntu 20.04 or newer (or similar), 8 GB RAM, 10 GB free disk space</td></tr>
+</table>
+<p>If your work computer is managed by hospital IT, you may not have permission to install new software. Ask your IT department first. If installation is blocked on a work machine, use a personal computer at home for drafting, then transfer the finished handout by hospital-approved channels.</p>
+
+<h2>Step 1: Download Ollama</h2>
+<h3>Windows</h3>
+<ol>
+<li>Open your web browser and go to https://ollama.com/download</li>
+<li>Click <strong>Download Ollama for Windows</strong>.</li>
+<li>Open the downloaded installer and follow the prompts.</li>
+<li>When installation finishes, click <strong>Finish</strong>.</li>
+</ol>
+<p>Ollama runs in the background. You should see a small Ollama icon in the system tray near the clock.</p>
+
+<h3>macOS</h3>
+<ol>
+<li>Open your web browser and go to https://ollama.com/download</li>
+<li>Click <strong>Download Ollama for macOS</strong>.</li>
+<li>Open the downloaded .dmg file and drag Ollama into your Applications folder.</li>
+<li>Open Ollama from Applications or Spotlight.</li>
+<li>If macOS warns that the app was downloaded from the internet, open System Settings &gt; Privacy &amp; Security and click <strong>Open Anyway</strong> next to Ollama.</li>
+</ol>
+
+<h3>Linux</h3>
+<ol>
+<li>Open a terminal.</li>
+<li>Run the official install script:</li>
+</ol>
+<pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+<ol start="3">
+<li>The script downloads and installs Ollama, then starts it as a background service.</li>
+</ol>
+
+<h2>Step 2: Verify Ollama is running</h2>
+<p>Open a terminal (Command Prompt or PowerShell on Windows, Terminal on macOS or Linux) and run:</p>
+<pre><code>ollama --version</code></pre>
+<p>You should see output like:</p>
+<pre><code>ollama version is 0.5.x</code></pre>
+<p>Next, confirm Ollama can reach its local server:</p>
+<pre><code>curl http://localhost:11434/api/tags</code></pre>
+<p>You should see a JSON response. If the model list is empty, that is normal: no models have been downloaded yet.</p>
+
+<h2>Step 3: Download your first model</h2>
+<p>Models are the actual AI brains. You download one, and it stays on your computer. For beginner patient-education work, a small general-purpose model is a good starting place.</p>
+<pre><code>ollama run llama3.2:3b</code></pre>
+<p>Ollama will download the model (about 2 GB) and then open a chat prompt. Type something like:</p>
+<pre><code>Explain high blood pressure in plain language for an older adult.</code></pre>
+<p>When you are done, type <code>/bye</code> to exit the chat. The model stays installed on your computer for next time.</p>
+
+<h2>Step 4: Using Ollama without a terminal (optional)</h2>
+<p>If you prefer buttons and windows over typing commands, you can pair Ollama with a free desktop chat app such as Enchanted (macOS) or Mellen (Windows/Linux). These apps connect to Ollama running on your computer and give you a familiar chat interface. They do not send your data anywhere; they just talk to your local Ollama server.</p>
+<p>Installing one of these is optional. Everything in this manual works with the terminal alone.</p>
+
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>What to try</th></tr>
+<tr><td><code>ollama</code> command is not found</td><td>Restart your terminal. On Windows, reinstall Ollama and make sure "Add to PATH" is checked.</td></tr>
+<tr><td>Download is slow or fails</td><td>Ollama downloads models over the internet the first time. After that, no internet is needed. Try a personal hotspot or home network.</td></tr>
+<tr><td>Model will not start or "insufficient memory"</td><td>Choose a smaller model, such as <code>llama3.2:1b</code> instead of <code>llama3.2:3b</code>.</td></tr>
+<tr><td>Hospital IT blocks the installer</td><td>Do not bypass work computer restrictions. Install on a personal device instead, following your organization's policies.</td></tr>
+</table>
+
+<h2>What comes next</h2>
+<p>Once Ollama is installed and you have downloaded a model, you are ready to pick the right model for patient-education writing. Continue to the model selection guide.</p>
+<p><a href="02-picking-models.html">2. Picking Private Models &rarr;</a></p>
+
+<div class="footer">
+<p>Source document: <a href="../docs/01-installing-ollama.md">docs/01-installing-ollama.md</a></p>
+<p>Produced by <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+</div>
+</main>
+</body>
+</html>

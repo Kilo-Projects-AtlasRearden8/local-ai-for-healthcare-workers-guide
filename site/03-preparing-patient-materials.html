@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Preparing Patient-Education Materials - Local AI for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>3. Preparing Patient-Education Materials</h1>
+<p>A repeatable offline workflow for plain-language patient handouts.</p>
+<nav class="nav-links">
+<ul>
+<li><a href="02-picking-models.html">&larr; Previous: Picking Private Models</a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="04-safety-privacy.html">Next: Safety, Privacy &amp; Education-Only Use &rarr;</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<p>This guide shows a repeatable, offline workflow for turning complex clinical instructions into plain-language handouts your patients can actually use. Everything happens on your computer. No account, no API key, and nothing is uploaded to the internet.</p>
+
+<h2>The workflow at a glance</h2>
+<ol>
+<li>Start with a clean draft of the health information.</li>
+<li>Ask your local model to rewrite it at a sixth-grade reading level.</li>
+<li>Review and edit the result yourself. You are the author; the model is only a helper.</li>
+<li>Add formatting, headings, and a "when to call" section.</li>
+<li>Save the final handout as a document or PDF on your computer.</li>
+</ol>
+
+<h2>Step 1: Write or gather your source draft</h2>
+<p>Begin with the information you want to share. This could be a discharge instruction, a medication explanation, a diagnosis overview, or an after-visit summary. Write it in a plain text file or a word processor.</p>
+<p>Example source draft (too complex for many patients):</p>
+<pre><code>Following your laparoscopic cholecystectomy, you may shower 24 hours after
+surgery. Pat the incision sites dry; do not rub. Avoid tub baths and swimming
+for two weeks. Take acetaminophen or ibuprofen as directed for pain. Call the
+office if you develop a fever over 100.4&deg;F, redness spreading from the
+incision, or persistent vomiting.</code></pre>
+<p>Save this as <code>gallbladder-discharge-source.txt</code> in a folder dedicated to patient materials, such as <code>Documents/Patient-Education/</code>.</p>
+
+<h2>Step 2: Rewrite with your local model</h2>
+<p>Open a terminal and start your model:</p>
+<pre><code>ollama run llama3.2:3b</code></pre>
+<p>Paste a prompt like this:</p>
+<pre><code>You are a helpful writing assistant. Rewrite the following hospital discharge
+instruction so an adult with a sixth-grade reading level can understand it.
+Use short sentences. Use everyday words. Keep all medical facts and safety
+warnings exactly as written. Do not add new medical advice.
+
+[PASTE YOUR SOURCE DRAFT HERE]</code></pre>
+<p>For the gallbladder example, the model might return:</p>
+<pre><code>You had gallbladder surgery. You can shower 1 day after surgery. Gently pat
+the cuts dry. Do not rub them. Do not take baths or go swimming for 2 weeks.
+You can take acetaminophen or ibuprofen for pain, as directed. Call the
+office if you have a fever over 100.4&deg;F, redness spreading from the cut, or
+vomiting that does not stop.</code></pre>
+<p>Type <code>/bye</code> to exit the chat.</p>
+
+<h2>Step 3: Review the result yourself</h2>
+<p>This is the most important step. The model is a drafting helper, not a nurse. Read the model's output and check:</p>
+<ul>
+<li>Are all safety warnings still present?</li>
+<li>Are medication names and doses correct?</li>
+<li>Did the model leave out anything important?</li>
+<li>Did the model add anything that was not in your source?</li>
+</ul>
+<p>Edit the text in your word processor until it reads correctly. Never hand a model-generated draft to a patient without reviewing it first.</p>
+
+<h2>Step 4: Format for readability</h2>
+<p>Patients skim handouts. Make the final version easy to scan:</p>
+<ul>
+<li>Use a clear title at the top.</li>
+<li>Break the text into short sections with headings.</li>
+<li>Use bullet points for steps or warnings.</li>
+<li>Use a readable font size (at least 12 points).</li>
+<li>Leave plenty of white space.</li>
+</ul>
+<p>Example structure:</p>
+<pre><code># Your Gallbladder Surgery: Going Home Instructions
+
+You can shower 1 day after your surgery.
+- Gently pat the cuts dry. Do not rub them.
+- Do not take baths or go swimming for 2 weeks.
+
+Pain medicine
+- You can take acetaminophen or ibuprofen for pain, as directed.
+
+Call the office if you have:
+- A fever over 100.4&deg;F
+- Redness spreading from the cut
+- Vomiting that does not stop
+
+Questions? Call us at [clinic phone number].</code></pre>
+<p>Save the final version as both an editable document (.docx or .odt) and a PDF, so you can edit it later and print it exactly as designed.</p>
+
+<h2>Step 5: Store and share through approved channels</h2>
+<p>Keep finished handouts in a folder on your computer or on your organization's approved file share. Do not email drafts containing patient details to personal accounts. If you need to share a blank template with colleagues, use your hospital's standard document-sharing process.</p>
+
+<h2>Reading levels: a quick target</h2>
+<p>Aim for a sixth-grade reading level for general patient handouts. Shorter sentences and common words help. If you are not sure, paste a paragraph into your local model and ask:</p>
+<pre><code>Is this written at a sixth-grade reading level? If not, make it simpler.</code></pre>
+<p>Readability tools built into some word processors can also help, but your own review matters most.</p>
+
+<h2>Example: before and after</h2>
+<table>
+<tr><th>Before (clinician language)</th><th>After (plain language)</th></tr>
+<tr><td>Monitor your incision daily for signs of infection, including erythema, edema, warmth, or purulent drainage.</td><td>Look at your cut every day. Call us if you see redness, swelling, warmth, or pus or fluid leaking from the cut.</td></tr>
+</table>
+
+<h2>What to avoid</h2>
+<ul>
+<li>Never paste real patient names, dates of birth, medical record numbers, or photos into the model chat.</li>
+<li>Never let the model invent medication doses, warning signs, or follow-up instructions.</li>
+<li>Never replace a clinician's explanation with a handout alone. Handouts support conversations; they do not replace them.</li>
+</ul>
+
+<h2>What comes next</h2>
+<p>You now have a complete offline workflow for patient-education materials. Read the safety and privacy guide to understand the limits of this approach.</p>
+<p><a href="04-safety-privacy.html">4. Safety, Privacy &amp; Education-Only Use &rarr;</a></p>
+
+<div class="footer">
+<p>Source document: <a href="../docs/03-preparing-patient-materials.md">docs/03-preparing-patient-materials.md</a></p>
+<p>Produced by <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+</div>
+</main>
+</body>
+</html>

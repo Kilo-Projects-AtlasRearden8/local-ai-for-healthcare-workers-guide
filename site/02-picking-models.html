@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Picking Private Models - Local AI for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>2. Picking Private Models</h1>
+<p>Choose a local model that fits your computer and your patient-education writing task.</p>
+<nav class="nav-links">
+<ul>
+<li><a href="01-installing-ollama.html">&larr; Previous: Installing Ollama</a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="03-preparing-patient-materials.html">Next: Preparing Patient-Education Materials &rarr;</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<p>Once Ollama is installed, you need to choose a model. The model is what reads your draft and suggests simpler wording. All models mentioned here run locally on your computer after you download them once.</p>
+
+<h2>Why model choice matters</h2>
+<p>Not every model is suited to rewriting health information. A very small model may miss important medical details. A very large model may write beautifully but take minutes to respond on an older computer. For patient-education handouts, you want a model that:</p>
+<ul>
+<li>Follows instructions to write at a sixth-grade reading level</li>
+<li>Keeps medical facts accurate</li>
+<li>Runs quickly enough that you do not lose your train of thought</li>
+<li>Fits in your computer's memory</li>
+</ul>
+
+<h2>Recommended starting models</h2>
+<table>
+<tr><th>Model</th><th>Size</th><th>Best for</th><th>Rough download</th></tr>
+<tr><td><code>llama3.2:1b</code></td><td>Very small</td><td>Older computers, quick drafts</td><td>~1 GB</td></tr>
+<tr><td><code>llama3.2:3b</code></td><td>Small</td><td>Everyday patient-education rewrites</td><td>~2 GB</td></tr>
+<tr><td><code>llama3.1:8b</code></td><td>Medium</td><td>More careful, polished writing</td><td>~5 GB</td></tr>
+</table>
+<p>Start with <code>llama3.2:3b</code>. It is a good balance for most computers. If your computer is older or responses feel slow, switch to <code>llama3.2:1b</code>. If you have a newer computer and want more careful wording, try <code>llama3.1:8b</code>.</p>
+
+<h2>How to download and run a model</h2>
+<p>Open a terminal and run:</p>
+<pre><code>ollama pull llama3.2:3b</code></pre>
+<p>Wait for the download to finish. Then start a chat:</p>
+<pre><code>ollama run llama3.2:3b</code></pre>
+<p>At the <code>&gt;&gt;&gt;</code> prompt, paste this test:</p>
+<pre><code>Rewrite this discharge instruction for a sixth-grade reading level:
+"Take the prescribed antibiotic twice daily with food for seven full days. Do not stop early even if you feel better."</code></pre>
+<p>Type <code>/bye</code> to exit when you are happy with the result.</p>
+
+<h2>How to switch models</h2>
+<p>You can have several models installed at once. To use a different one:</p>
+<pre><code>ollama run llama3.2:1b</code></pre>
+<p>Ollama switches instantly; nothing needs to be reinstalled.</p>
+<p>To see every model currently on your computer:</p>
+<pre><code>ollama list</code></pre>
+<p>To remove a model you no longer need:</p>
+<pre><code>ollama rm llama3.2:1b</code></pre>
+
+<h2>Matching the model to your computer</h2>
+<table>
+<tr><th>Your computer</th><th>Suggested model</th></tr>
+<tr><td>Older laptop, 8 GB RAM</td><td><code>llama3.2:1b</code></td></tr>
+<tr><td>Typical office computer, 16 GB RAM</td><td><code>llama3.2:3b</code></td></tr>
+<tr><td>Newer computer, 16&ndash;32 GB RAM</td><td><code>llama3.1:8b</code></td></tr>
+</table>
+<p>If a model starts but answers slowly or freezes your computer, stop the chat (<code>/bye</code>), remove that model, and try a smaller one.</p>
+
+<h2>Where models live</h2>
+<p>After you download a model, it is stored on your computer's disk in Ollama's folder. It is not in the cloud. You can copy handouts you wrote with the model, but the model itself stays on the machine where you downloaded it.</p>
+<p>If you move to a different computer, you install Ollama and download the model again on that computer. Your old computer keeps nothing of yours after you log off.</p>
+
+<h2>What to avoid</h2>
+<ul>
+<li>Do not download models from unknown websites. Use <code>ollama pull</code> with model names from the Ollama library (ollama.com/library) so you know what you are running.</li>
+<li>Do not paste real patient names, birth dates, medical record numbers, or other identifying details into the chat, even though the model runs locally. Treat drafts as work documents. See the privacy guide for more.</li>
+</ul>
+
+<h2>What comes next</h2>
+<p>With a model installed, you can start preparing patient-education materials locally. Continue to the writing guide.</p>
+<p><a href="03-preparing-patient-materials.html">3. Preparing Patient-Education Materials &rarr;</a></p>
+
+<div class="footer">
+<p>Source document: <a href="../docs/02-picking-models.md">docs/02-picking-models.md</a></p>
+<p>Produced by <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+</div>
+</main>
+</body>
+</html>
